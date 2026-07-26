@@ -1,0 +1,272 @@
+/* ============================================================================
+   motion.css — two strictly-zoned tiers.
+
+   TIER 1 (--m1-*) marketing + auth shell: expressive. Ambient gradients,
+          scroll reveals, parallax, magnetics, count-ups.
+   TIER 2 (--m2-*) inside the tool: restrained. Motion exists ONLY to explain a
+          state change, never to decorate. Everything <= 200ms, interruptible.
+
+   Nothing anywhere gets an ad-hoc duration. Use a token or add one here.
+   ========================================================================= */
+
+:root {
+  /* ---- tier 1: marketing ---- */
+  --m1-reveal: 480ms;
+  --m1-reveal-stagger: 60ms;
+  --m1-page: 220ms;
+  --m1-magnet: 320ms;
+  --m1-ambient: 20s;
+  --m1-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --m1-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- tier 2: application ---- */
+  --m2-popover: 100ms;
+  --m2-panel: 120ms;
+  --m2-cell: 150ms;
+  --m2-chart: 200ms;
+  --m2-flash: 400ms;
+  --m2-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --ambient-play: running;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — implemented once, here, so no component has to remember.
+   Kills ambient loops, parallax, spotlight, magnetics, count-ups and staggers;
+   keeps opacity fades under 120ms so state changes stay legible.
+   ----------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m1-reveal: 120ms;
+    --m1-reveal-stagger: 0ms;
+    --m1-page: 100ms;
+    --m1-magnet: 0ms;
+    --m2-popover: 80ms;
+    --m2-panel: 0ms;
+    --m2-cell: 100ms;
+    --m2-chart: 100ms;
+    --m2-flash: 200ms;
+    --ambient-play: paused;
+  }
+  .ambient,
+  .spotlight,
+  .parallax,
+  .marquee__track,
+  .hero-loop__pulse {
+    animation: none !important;
+    transform: none !important;
+  }
+  .reveal {
+    transform: none !important;
+  }
+}
+
+/* Explicit user override from /foundations, mirrors the media query. */
+[data-reduced-motion='true'] {
+  --m1-reveal: 120ms;
+  --m1-reveal-stagger: 0ms;
+  --m1-magnet: 0ms;
+  --m2-panel: 0ms;
+  --ambient-play: paused;
+}
+[data-reduced-motion='true'] .ambient,
+[data-reduced-motion='true'] .spotlight,
+[data-reduced-motion='true'] .parallax,
+[data-reduced-motion='true'] .marquee__track {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Tier 1 primitives
+   ----------------------------------------------------------------------- */
+
+/* scroll reveal: 24px rise + fade, fires once, never re-animates on scroll-up */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity var(--m1-reveal) var(--m1-ease-out),
+    transform var(--m1-reveal) var(--m1-ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* per-word headline rise, once on load */
+@keyframes wordRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.word {
+  display: inline-block;
+  opacity: 0;
+  animation: wordRise 620ms var(--m1-ease-out) forwards;
+  animation-delay: var(--word-delay, 0ms);
+}
+
+/* ambient gradient mesh — transform/opacity only, GPU composited */
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1.05);
+  }
+}
+.ambient {
+  animation: ambientDrift var(--m1-ambient) ease-in-out infinite;
+  animation-play-state: var(--ambient-play);
+  will-change: transform;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+@keyframes conicSpin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -180% 0;
+  }
+  to {
+    background-position: 280% 0;
+  }
+}
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes drawIn {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tier 2 primitives — application only
+   ----------------------------------------------------------------------- */
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translate3d(8px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* changed cells flash accent then fade, so you can SEE what a step did */
+@keyframes cellFlash {
+  from {
+    background: var(--accent-soft);
+  }
+  to {
+    background: transparent;
+  }
+}
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  30%,
+  70% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.pop-in {
+  animation: popIn var(--m2-popover) var(--m2-ease);
+}
+.dialog-in {
+  animation: dialogIn var(--m2-panel) var(--m2-ease);
+}
+.toast-in {
+  animation: toastIn var(--m2-cell) var(--m2-ease);
+}
+.cell-flash {
+  animation: cellFlash var(--m2-flash) var(--m2-ease);
+}
+.shake {
+  animation: shake 320ms var(--m2-ease);
+}

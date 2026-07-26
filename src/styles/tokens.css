@@ -1,0 +1,111 @@
+/* ============================================================================
+   tokens.css — the whole product's color/type/space vocabulary.
+   Ported verbatim from data_UI_design/Foundations.dc.html.
+
+   Rule that makes this design work: chrome is near-monochrome cool grey, and
+   colour is spent ONLY on data semantics (type badges, null / mismatch bars,
+   chart series). A single amber "15% nulls" bar carries weight precisely
+   because nothing else competes with it.
+   ========================================================================= */
+
+:root {
+  /* Fonts are self-hosted / system only. No external origins — this ships
+     air-gapped on-prem. Drop Inter + JetBrains Mono woff2 into public/fonts
+     and add @font-face here to upgrade; the stacks below are the fallbacks
+     the design files themselves use. */
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* surface ramp — cool grey, chroma near-zero */
+  --bg-0: #121317;
+  --bg-1: #17181c;
+  --bg-2: #1c1d22;
+  --bg-3: #23252b;
+  --bg-4: #2a2d34;
+  --border: #2b2e35;
+  --border-strong: #3a3e47;
+
+  /* text ramp */
+  --fg-0: #e6e8ec;
+  --fg-1: #a7abb4;
+  --fg-2: #71767f;
+  --fg-3: #4d525b;
+
+  /* one restrained blue for primary action & active state */
+  --accent: #4c8dff;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(76, 141, 255, 0.14);
+  --accent-line: rgba(76, 141, 255, 0.55);
+  --violet: #7c5cff;
+
+  /* quality / state */
+  --q-valid: #464e5b;
+  --q-null: #d29a45;
+  --q-mismatch: #d15b5b;
+
+  /* canonical type badges — the only colour inside the grid header */
+  --t-int: #6ea8fe;
+  --t-int-bg: rgba(110, 168, 254, 0.13);
+  --t-float: #59c3bd;
+  --t-float-bg: rgba(89, 195, 189, 0.13);
+  --t-str: #9a94d6;
+  --t-str-bg: rgba(154, 148, 214, 0.13);
+  --t-date: #d3a862;
+  --t-date-bg: rgba(211, 168, 98, 0.13);
+  --t-bool: #77bd7d;
+  --t-bool-bg: rgba(119, 189, 125, 0.13);
+
+  --ok: #57b366;
+  --warn: #d29a45;
+
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 18px 48px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+
+  /* radius — 4-6px max inside the tool; pills only for tags */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-pill: 999px;
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg-0: #e7eaee;
+  --bg-1: #f5f6f8;
+  --bg-2: #ffffff;
+  --bg-3: #f0f2f5;
+  --bg-4: #ffffff;
+  --border: #e1e4e9;
+  --border-strong: #cbd0d7;
+
+  --fg-0: #1a1d22;
+  --fg-1: #565c65;
+  --fg-2: #868c95;
+  --fg-3: #aeb4bd;
+
+  --accent: #2f6fe0;
+  --accent-soft: rgba(47, 111, 224, 0.1);
+  --accent-line: rgba(47, 111, 224, 0.5);
+  --violet: #6547e8;
+
+  --q-valid: #c3c9d2;
+  --q-null: #bf821f;
+  --q-mismatch: #c0433f;
+
+  --t-int: #2f6fe0;
+  --t-int-bg: rgba(47, 111, 224, 0.1);
+  --t-float: #0f8f88;
+  --t-float-bg: rgba(15, 143, 136, 0.1);
+  --t-str: #6b62c4;
+  --t-str-bg: rgba(107, 98, 196, 0.1);
+  --t-date: #a9741c;
+  --t-date-bg: rgba(169, 116, 28, 0.1);
+  --t-bool: #3f9a49;
+  --t-bool-bg: rgba(63, 154, 73, 0.1);
+
+  --shadow: 0 8px 24px rgba(20, 28, 45, 0.14), 0 1px 2px rgba(20, 28, 45, 0.08);
+  --shadow-lift: 0 18px 48px rgba(20, 28, 45, 0.18), 0 2px 6px rgba(20, 28, 45, 0.1);
+
+  color-scheme: light;
+}

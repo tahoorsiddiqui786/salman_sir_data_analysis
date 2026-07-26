@@ -1,0 +1,404 @@
+/* ============================================================================
+   The workspace grid, recipe rail, result panel and chart canvas.
+   ========================================================================= */
+
+.ws-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  transition: grid-template-columns var(--m2-panel) var(--m2-ease);
+}
+
+.ws-center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-2);
+}
+
+.ws-toolbar {
+  height: 30px;
+  flex: 0 0 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border);
+}
+.ws-hint {
+  height: 18px;
+  flex: 0 0 18px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--fg-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---- the grid ---------------------------------------------------------- */
+.grid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  outline: none;
+}
+.grid__head {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-strong);
+  width: max-content;
+  min-width: 100%;
+}
+.grid__gutter {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  width: 46px;
+  flex: 0 0 46px;
+  background: var(--bg-1);
+  border-right: 1px solid var(--border-strong);
+}
+.grid__th {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 8px 6px;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  transition: background var(--m2-popover) linear;
+}
+.grid__th:hover {
+  background: var(--bg-3);
+}
+.grid__th.is-selected {
+  background: var(--accent-soft);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.grid__body {
+  width: max-content;
+  min-width: 100%;
+}
+.grid__row {
+  display: flex;
+}
+.grid__row:hover .grid__cell {
+  background: var(--bg-3);
+}
+.grid__row.is-focused .grid__cell {
+  background: color-mix(in oklab, var(--accent) 5%, transparent);
+}
+.grid__rownum {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 46px;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+  height: var(--row-h);
+  background: var(--bg-2);
+  border-right: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+.grid__cell {
+  height: var(--row-h);
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: background var(--m2-cell) var(--m2-ease);
+}
+.grid__cell.is-colselected {
+  background: var(--accent-soft);
+}
+.grid__cell.is-null {
+  color: var(--fg-3);
+}
+.grid__cell.is-mismatch {
+  color: var(--q-mismatch);
+}
+.grid__cell.is-focused {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--accent-soft);
+}
+.grid__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  color: var(--fg-3);
+  font-size: 11px;
+  font-family: var(--mono);
+  border-bottom: 1px solid var(--border);
+}
+.grid__spin {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--fg-3);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+/* ---- result panel ------------------------------------------------------ */
+.result {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--border-strong);
+  background: var(--bg-1);
+}
+.result__head {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 6px 0 10px;
+  gap: 2px;
+}
+.result__tab {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-2);
+  cursor: pointer;
+}
+.result__tab.is-active {
+  background: var(--bg-3);
+  color: var(--fg-0);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.result__body {
+  height: 184px;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+}
+.rtable {
+  min-width: max-content;
+}
+.rtable__head {
+  display: flex;
+  position: sticky;
+  top: 0;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border);
+  z-index: 1;
+}
+.rtable__cell {
+  padding: 5px 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- recipe rail ------------------------------------------------------- */
+.recipe__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background var(--m2-popover) linear;
+  animation: stepIn var(--m2-panel) var(--m2-ease);
+}
+.recipe__step:hover {
+  background: var(--bg-3);
+}
+.recipe__step.is-cursor {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.recipe__parked {
+  margin: 6px 10px;
+  padding: 8px 10px;
+  border: 1px dashed var(--q-mismatch);
+  border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--q-mismatch) 8%, transparent);
+}
+
+/* ---- operation drawer -------------------------------------------------- */
+.opdrawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0 8px 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+.opdrawer__intro {
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.opdrawer__fields {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.opdrawer__foot {
+  border-top: 1px solid var(--border);
+  padding: 10px 14px;
+}
+.opfield__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.opfield__control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 8px 0 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  width: 100%;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--fg-0);
+  text-align: left;
+}
+.opfield__control:focus-within,
+.opfield__control:hover {
+  border-color: var(--accent-line);
+}
+.opfield__input {
+  flex: 1;
+  height: 28px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-0);
+  min-width: 0;
+}
+.opfield__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 4px 0 6px;
+  background: var(--bg-4);
+  border-radius: var(--r-sm);
+}
+.opfield__preview {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-2);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* ---- visualize --------------------------------------------------------- */
+.viz-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  transition: grid-template-columns var(--m2-panel) var(--m2-ease);
+}
+.shelf {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: var(--r-md);
+  background: var(--bg-3);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: border-color var(--m2-popover) linear;
+}
+.shelf:hover {
+  border-color: var(--accent-line);
+}
+.shelf--empty {
+  background: var(--bg-2);
+  border: 1px dashed var(--border-strong);
+  color: var(--fg-3);
+}
+.markcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 52px;
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--fg-1);
+  cursor: pointer;
+  transition: background var(--m2-popover) linear, border-color var(--m2-popover) linear;
+}
+.markcard:hover {
+  background: var(--bg-3);
+}
+.markcard.is-on {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.chip-btn {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--fg-1);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+.chip-btn.is-on {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.chart-bar {
+  border-radius: 3px 3px 0 0;
+  transition: height var(--m2-chart) var(--m2-ease), background var(--m2-chart) linear;
+}

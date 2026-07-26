@@ -1,0 +1,176 @@
+/* ============================================================================
+   Prep canvas — sidebar / dotted canvas / inspector / recipe rail.
+   ========================================================================= */
+
+.pc-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-areas:
+    'side canvas    recipe'
+    'side inspector recipe';
+  transition: grid-template-columns var(--m2-panel) var(--m2-ease);
+}
+
+.pc-side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-1);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.pc-canvas {
+  grid-area: canvas;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-0);
+}
+
+.pc-surface {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -6px -6px;
+  transition: background-color var(--m2-popover) linear;
+}
+.pc-surface.is-dropping {
+  background-color: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent-line);
+}
+
+.pc-node {
+  position: absolute;
+  width: 200px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  z-index: 2;
+  transition: box-shadow var(--m2-popover) linear, border-color var(--m2-popover) linear;
+}
+.pc-node.is-selected {
+  border-color: var(--accent);
+  box-shadow: var(--shadow), 0 0 0 3px var(--accent-soft);
+}
+.pc-node.is-dragging {
+  box-shadow: var(--shadow-lift);
+  cursor: grabbing;
+}
+.pc-node__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 10px;
+  background: var(--bg-3);
+  cursor: grab;
+  user-select: none;
+}
+.pc-node__col {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 6px 0 10px;
+  cursor: grab;
+  transition: background var(--m2-popover) linear;
+}
+.pc-node__col:hover {
+  background: var(--bg-3);
+}
+.pc-node__col.is-target {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.pc-node__col.is-dragging {
+  opacity: 0.4;
+}
+
+.pc-inspector {
+  grid-area: inspector;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg-1);
+  border-top: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+}
+.pc-recipe {
+  grid-area: recipe;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-1);
+  border-left: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.pc-grid {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.pc-grid__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 12px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border);
+}
+.pc-grid__th {
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-right: 1px solid var(--border);
+}
+.pc-grid__td {
+  padding: 5px 9px;
+  font-size: 12px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.joincard {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-2);
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color var(--m2-popover) linear, background var(--m2-popover) linear;
+}
+.joincard:hover {
+  border-color: var(--border-strong);
+}
+.joincard.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-2);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--m2-popover) linear, background var(--m2-popover) linear;
+}
+.dropzone:hover,
+.dropzone.is-over {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}

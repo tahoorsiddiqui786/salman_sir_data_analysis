@@ -1,0 +1,835 @@
+/* ============================================================================
+   marketing.css — the public shell.
+
+   Allowed to relax the tool's density rules (16px base, display type, larger
+   radii) but NOT to invent colour. Every value here resolves to a token.
+   ========================================================================= */
+
+.mk {
+  background: var(--bg-0);
+  color: var(--fg-0);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+.mk ::selection {
+  background: var(--accent-soft);
+}
+
+.mk__wrap {
+  width: min(1180px, 100% - 48px);
+  margin: 0 auto;
+}
+@media (max-width: 640px) {
+  .mk__wrap {
+    width: min(1180px, 100% - 32px);
+  }
+}
+
+/* ---- nav --------------------------------------------------------------- */
+.mknav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  background: color-mix(in oklab, var(--bg-0) 78%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms linear, background 200ms linear;
+}
+.mknav.is-stuck {
+  border-bottom-color: var(--border);
+}
+.mknav__inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(1180px, 100% - 48px);
+  margin: 0 auto;
+}
+.mknav__brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--fg-0);
+  text-decoration: none;
+  margin-right: 14px;
+}
+.mknav__glyph {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(140deg, var(--accent), var(--violet));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+.mknav__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mknav__link {
+  padding: 7px 12px;
+  border-radius: var(--r-lg);
+  font-size: 14px;
+  color: var(--fg-1);
+  text-decoration: none;
+  transition: color 120ms linear, background 120ms linear;
+}
+.mknav__link:hover {
+  color: var(--fg-0);
+  background: var(--bg-2);
+}
+@media (max-width: 900px) {
+  .mknav__links {
+    display: none;
+  }
+}
+
+/* ---- buttons ----------------------------------------------------------- */
+.mkbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 140ms linear, background 140ms linear, border-color 140ms linear;
+}
+.mkbtn--primary {
+  background: linear-gradient(96deg, var(--accent) 0%, var(--violet) 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--accent) 28%, transparent);
+}
+.mkbtn--primary:hover {
+  filter: brightness(1.08);
+}
+.mkbtn--ghost {
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  color: var(--fg-0);
+}
+.mkbtn--ghost:hover {
+  background: var(--bg-3);
+}
+.mkbtn--sm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+  border-radius: var(--r-lg);
+}
+
+/* ---- hero -------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding: 76px 0 96px;
+  isolation: isolate;
+}
+.hero__bg {
+  position: absolute;
+  inset: -20% -10% 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 42% at 22% 18%, color-mix(in oklab, var(--accent) 26%, transparent) 0%, transparent 62%),
+    radial-gradient(44% 40% at 78% 8%, color-mix(in oklab, var(--t-float) 20%, transparent) 0%, transparent 60%),
+    radial-gradient(40% 44% at 62% 62%, color-mix(in oklab, var(--violet) 16%, transparent) 0%, transparent 64%);
+  filter: blur(28px);
+  opacity: 0.75;
+}
+[data-theme='light'] .hero__bg {
+  opacity: 0.5;
+}
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: -8px -8px;
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  opacity: 0.85;
+}
+/* faint film grain so the large flat surfaces don't band */
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero__layout {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 52px;
+  align-items: center;
+}
+/* A grid track defaults to min-width:auto, so a wide child (the product shot)
+   would otherwise force the whole column — and the headline with it — past the
+   viewport. */
+.hero__layout > * {
+  min-width: 0;
+}
+@media (max-width: 1080px) {
+  .hero__layout {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 13px;
+  border-radius: 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  flex: 0 0 auto;
+}
+
+.h1 {
+  font-size: clamp(40px, 5.6vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 22px 0 0;
+}
+.h1__grad {
+  background: linear-gradient(92deg, var(--accent) 0%, var(--t-float) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: block;
+}
+.lede {
+  font-size: 17px;
+  color: var(--fg-1);
+  line-height: 1.55;
+  margin: 20px 0 0;
+  max-width: 48ch;
+  text-wrap: pretty;
+}
+.hero__cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.hero__trial {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--fg-2);
+}
+.hero__trial code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 7px;
+  color: var(--fg-0);
+}
+
+/* ---- sections ---------------------------------------------------------- */
+.sec {
+  padding: 86px 0;
+  position: relative;
+}
+.sec--tight {
+  padding: 64px 0;
+}
+.sec__kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 14px;
+}
+.sec__title {
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  margin: 0 0 14px;
+  max-width: 22ch;
+}
+.sec__lede {
+  font-size: 16px;
+  color: var(--fg-1);
+  line-height: 1.6;
+  max-width: 60ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+.sec__head {
+  margin-bottom: 40px;
+}
+
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.cards2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+@media (max-width: 900px) {
+  .cards3,
+  .cards2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 160ms linear, transform 160ms var(--m1-ease-out), background 160ms linear;
+}
+.card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.card__title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 16px 0 6px;
+  letter-spacing: -0.01em;
+}
+.card__body {
+  font-size: 14px;
+  color: var(--fg-2);
+  line-height: 1.6;
+  margin: 0;
+  text-wrap: pretty;
+}
+.card__glyph {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+/* spotlight highlight following the pointer */
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms linear;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--accent) 12%, transparent),
+    transparent 70%
+  );
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* ---- feature rows ------------------------------------------------------ */
+.feature {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+  padding: 44px 0;
+}
+.feature--flip .feature__text {
+  order: 2;
+}
+@media (max-width: 980px) {
+  .feature,
+  .feature--flip .feature__text {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    order: initial;
+  }
+}
+.feature__title {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 12px 0 10px;
+}
+.feature__body {
+  font-size: 15px;
+  color: var(--fg-1);
+  line-height: 1.65;
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+.feature__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.feature__list li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--fg-2);
+  line-height: 1.5;
+}
+.feature__list b {
+  color: var(--fg-0);
+  font-weight: 500;
+}
+
+/* ---- product shot frame ------------------------------------------------ */
+.shot {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-1);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.35;
+  user-select: none;
+}
+.shot--tilt {
+  transform: perspective(1600px) rotateX(3deg) rotateY(-7deg) rotateZ(0.6deg);
+  transform-origin: 50% 50%;
+}
+@media (max-width: 1080px) {
+  .shot--tilt {
+    transform: none;
+  }
+}
+/* Wide product shots scroll inside their own box rather than pushing the page
+   sideways — the body must never scroll horizontally. */
+@media (max-width: 900px) {
+  .shot {
+    overflow-x: auto;
+  }
+  .shot > * {
+    min-width: 620px;
+  }
+  .shot__bar {
+    min-width: 620px;
+  }
+}
+.shot__bar {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+/* ---- operations catalog ------------------------------------------------ */
+.ops {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-1);
+}
+.ops__filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.ops__chip {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-1);
+  cursor: pointer;
+  transition: background 140ms linear, color 140ms linear, border-color 140ms linear;
+}
+.ops__chip:hover {
+  border-color: var(--accent-line);
+  color: var(--fg-0);
+}
+.ops__chip.is-on {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.ops__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+.ops__cell {
+  background: var(--bg-1);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 140ms linear, transform 220ms var(--m1-ease-out);
+}
+.ops__cell:hover {
+  background: var(--bg-2);
+}
+.ops__name {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--fg-0);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- security ---------------------------------------------------------- */
+.sec--quiet {
+  background: var(--bg-1);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
+.fact {
+  background: var(--bg-2);
+  padding: 18px 20px;
+}
+.fact__k {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 7px;
+}
+.fact__v {
+  font-size: 14px;
+  color: var(--fg-1);
+  line-height: 1.55;
+}
+
+/* ---- final CTA & footer ------------------------------------------------ */
+.cta {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--bg-1);
+  background-image: radial-gradient(120% 100% at 80% -20%, var(--accent-soft) 0%, transparent 58%),
+    radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: auto, 26px 26px;
+  padding: 56px 44px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.mkfoot {
+  border-top: 1px solid var(--border);
+  padding: 34px 0 44px;
+  font-size: 13px;
+  color: var(--fg-2);
+}
+.mkfoot__row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* ---- auth -------------------------------------------------------------- */
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: var(--bg-0);
+}
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+  .auth__aside {
+    display: none;
+  }
+}
+.auth__main {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  min-width: 0;
+}
+.auth__center {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px 0 40px;
+}
+.auth__card {
+  position: relative;
+  width: min(440px, 100%);
+  border-radius: 18px;
+  padding: 1px; /* the gradient border lives in this 1px */
+  background: var(--border);
+  overflow: hidden;
+  animation: dialogIn 320ms var(--m1-ease-out);
+}
+.auth__card::before {
+  content: '';
+  position: absolute;
+  inset: -140%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--accent-line) 40deg,
+    transparent 120deg,
+    transparent 240deg,
+    color-mix(in oklab, var(--t-float) 60%, transparent) 290deg,
+    transparent 340deg
+  );
+  animation: conicSpin 6s linear infinite;
+  animation-play-state: var(--ambient-play);
+}
+.auth__inner {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-1);
+  border-radius: 17px;
+  padding: 30px 30px 26px;
+}
+.auth__title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+.auth__sub {
+  font-size: 14px;
+  color: var(--fg-2);
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.f {
+  position: relative;
+  margin-bottom: 16px;
+}
+.f__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 7px;
+  transition: color 140ms linear;
+}
+.f:focus-within .f__label {
+  color: var(--accent);
+}
+.f__input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  color: var(--fg-0);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 140ms linear, box-shadow 140ms linear;
+}
+.f__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.f__input.is-bad {
+  border-color: var(--q-mismatch);
+}
+.f__err {
+  display: block;
+  font-size: 12px;
+  color: var(--q-mismatch);
+  margin-top: 6px;
+}
+.f__hint {
+  display: block;
+  font-size: 12px;
+  color: var(--fg-3);
+  margin-top: 6px;
+}
+
+.authbtn {
+  width: 100%;
+  height: 46px;
+  border-radius: 11px;
+  background: linear-gradient(96deg, var(--accent) 0%, var(--violet) 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: filter 140ms linear;
+}
+.authbtn:hover {
+  filter: brightness(1.08);
+}
+.authbtn[disabled] {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.trial {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  margin-bottom: 22px;
+}
+.trial__body {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--fg-1);
+  line-height: 1.5;
+}
+.trial code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--fg-0);
+}
+
+.auth__aside {
+  position: relative;
+  border-left: 1px solid var(--border);
+  background: var(--bg-1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px;
+  isolation: isolate;
+}
+.auth__asideBg {
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  background:
+    radial-gradient(50% 45% at 30% 25%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 62%),
+    radial-gradient(45% 40% at 75% 70%, color-mix(in oklab, var(--t-float) 18%, transparent), transparent 60%);
+  filter: blur(30px);
+}
+
+.formnote {
+  font-size: 13px;
+  color: var(--fg-2);
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive overrides live at the END of the file so they win against the
+   base rules above at equal specificity — no !important needed.
+   ------------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+  .auth__aside {
+    display: none;
+  }
+  .auth__main {
+    padding: 20px;
+  }
+  .sec {
+    padding: 60px 0;
+  }
+  .feature {
+    padding: 28px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .mkbtn {
+    width: 100%;
+  }
+  .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cta {
+    padding: 40px 22px;
+  }
+  .ops__grid {
+    grid-template-columns: 1fr;
+  }
+}
