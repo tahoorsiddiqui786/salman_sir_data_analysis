@@ -1,0 +1,40 @@
+# Dependencies — never commit these. Committing node_modules from Windows
+# strips the executable bit from node_modules/.bin/*, which makes Linux CI
+# fail with "Permission denied" (exit 126) when it tries to run vite.
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Environment — .env.example IS committed, real .env files are not
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Tooling caches
+.vercel
+.cache/
+.temp/
+coverage/
